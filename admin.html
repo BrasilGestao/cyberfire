@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração - CyberFire</title>
+    <link rel="stylesheet" href="css/painel.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="menuLateral"></aside>
+
+    <div class="content-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="btn-toggle-menu" id="btnToggleMenu"><span class="material-symbols-outlined">menu_open</span></button>
+                <div>
+                    <span style="color: #666; font-size: 14px;">Bem-vindo ao sistema de gestão,</span><br>
+                    <span id="nomeUsuario" class="usuario-info">Carregando...</span>
+                </div>
+            </div>
+            <button id="btnSair" class="btn-sair">Sair do Sistema</button>
+        </header>
+
+        <main class="main-content">
+            <section class="aba-conteudo ativa">
+                <div class="card">
+                    <h2>Painel do Administrador</h2>
+                    <p>Cadastre novos bombeiros com foto, defina os PINs e gerencie os acessos ao CyberFire.</p>
+                    
+                    <h3 style="margin-top: 30px;">Novo Usuário</h3>
+                    <form id="formNovoUsuario">
+                        <div class="linha-3">
+                            <div class="input-group"><label>Nome Completo:</label><input type="text" id="cadNome"></div>
+                            <div class="input-group"><label>CPF (Acesso):</label><input type="text" id="cadCpf" maxlength="14"></div>
+                            <div class="input-group"><label>Perfil:</label>
+                                <select id="cadPerfil">
+                                    <option value="bombeiro">Bombeiro</option>
+                                    <option value="admin">Administrador</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="linha-4">
+                            <div class="input-group"><label>Matrícula:</label><input type="text" id="cadMatricula"></div>
+                            <div class="input-group"><label>Senha de Login:</label><input type="password" id="cadSenha"></div>
+                            <div class="input-group"><label>PIN (6 números):</label><input type="password" id="cadPin" maxlength="6"></div>
+                            <div class="input-group">
+    <label>Foto do Perfil:</label>
+    <div class="upload-container">
+        <!-- O input real fica escondido -->
+        <input type="file" id="cadFoto" accept="image/*" class="input-file-oculto">
+        <!-- Esse é o botão falso, lindão, que o usuário vai ver e clicar -->
+        <label for="cadFoto" class="btn-upload">
+            <span class="material-symbols-outlined">add_a_photo</span> 
+            <span id="nomeArquivoFoto">Escolher imagem...</span>
+        </label>
+    </div>
+</div>
+                        </div>
+                        <button type="button" class="btn-salvar">Cadastrar Usuário</button>
+                    </form>
+
+                    <h3 style="margin-top: 40px;">Usuários Cadastrados</h3>
+                    <table class="tabela-admin">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Matrícula</th>
+                                <th>Perfil</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaUsuarios">
+                            <tr><td colspan="5" style="text-align: center;">Carregando usuários...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL DE EDIÇÃO DE USUÁRIO -->
+    <div id="modalEdicao" class="modal-overlay escondido">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="margin: 0; color: #111;">Editar Bombeiro</h3>
+                <button onclick="fecharModalEdicao()" class="btn-fechar-modal">✖</button>
+            </div>
+            <form id="formEditarUsuario">
+                <input type="hidden" id="editId">
+                <div class="linha-2">
+                    <div class="input-group"><label>Nome Completo:</label><input type="text" id="editNome"></div>
+                    <div class="input-group"><label>CPF:</label><input type="text" id="editCpf" maxlength="14"></div>
+                </div>
+                <div class="linha-2">
+                    <div class="input-group"><label>Perfil:</label>
+                        <select id="editPerfil">
+                            <option value="bombeiro">Bombeiro</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+                    <div class="input-group"><label>Matrícula:</label><input type="text" id="editMatricula"></div>
+                </div>
+                <div class="linha-2">
+                    <div class="input-group"><label>Senha de Login:</label><input type="text" id="editSenha"></div>
+                    <div class="input-group"><label>PIN (6 números):</label><input type="text" id="editPin" maxlength="6"></div>
+                </div>
+                
+                <div class="input-group">
+                    <label>Atualizar Foto (Deixe em branco para manter a atual):</label>
+                    <div class="upload-container">
+                        <input type="file" id="editFoto" accept="image/*" class="input-file-oculto">
+                        <label for="editFoto" class="btn-upload">
+                            <span class="material-symbols-outlined">add_a_photo</span> 
+                            <span id="nomeArquivoEditFoto">Escolher nova imagem...</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="button" id="btnSalvarEdicao" class="btn-salvar" style="width: 100%; margin-top: 15px;">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/global.js"></script> <!-- Carrega a conexão primeiro -->
+    <script src="js/admin.js"></script> <!-- Carrega a lógica da página depois -->
+</body>
+</html>

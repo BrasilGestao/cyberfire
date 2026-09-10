@@ -1,0 +1,210 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #050505; /* Preto quase absoluto */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #e0e0e0;
+}
+
+/* O container principal agora é uma tela dividida */
+.login-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    background-color: #121212; /* Cinza super escuro */
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    border: 1px solid #222;
+    overflow: hidden;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================== LADO ESQUERDO (Branding) ================== */
+.login-branding {
+    flex: 1;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #222;
+}
+
+.logo-cyberfire {
+    max-width: 180px;
+    margin-bottom: 30px;
+}
+
+.login-branding h2 {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.login-branding p {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.features-list {
+    list-style: none;
+}
+
+.features-list li {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.features-list li span {
+    color: #d32f2f; /* O vermelho entra apenas como detalhe de luxo */
+    font-weight: bold;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+/* ================== LADO DIREITO (Formulário) ================== */
+.login-form-area {
+    flex: 1;
+    padding: 50px 40px;
+    background-color: #161616;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-header {
+    margin-bottom: 30px;
+}
+
+.form-header h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.form-header p {
+    color: #666;
+    font-size: 13px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #999;
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #333;
+    background-color: #0a0a0a; /* Input escuro */
+    border-radius: 6px;
+    font-size: 14px;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #d32f2f;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1); /* Brilho suave */
+}
+
+/* Botão Elegante */
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #b71c1c;
+}
+
+button:disabled {
+    background-color: #444;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.footer-login {
+    margin-top: 40px;
+    font-size: 11px;
+    color: #555;
+    text-align: center;
+    border-top: 1px solid #222;
+    padding-top: 15px;
+}
+
+.escondido { display: none; }
+
+.erro-visivel {
+    display: block;
+    color: #ff5252;
+    background-color: rgba(211, 47, 47, 0.1);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    border-left: 3px solid #ff5252;
+    font-weight: 500;
+    animation: tremer 0.4s;
+}
+
+@keyframes tremer {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+/* Modo Mobile (Celular) */
+@media (max-width: 768px) {
+    .login-wrapper {
+        flex-direction: column;
+        margin: 20px;
+    }
+    .login-branding {
+        padding: 30px;
+        border-right: none;
+        border-bottom: 1px solid #222;
+    }
+    .login-form-area {
+        padding: 30px;
+    }
+}

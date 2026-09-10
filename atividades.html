@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividades - CyberFire</title>
+    <link rel="stylesheet" href="css/painel.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="menuLateral"></aside>
+
+    <div class="content-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="btn-toggle-menu" id="btnToggleMenu"><span class="material-symbols-outlined">menu_open</span></button>
+                <div>
+                    <span style="color: #666; font-size: 14px;">Bem-vindo ao sistema de gestão,</span><br>
+                    <span id="nomeUsuario" class="usuario-info">Carregando...</span>
+                </div>
+            </div>
+            <button id="btnSair" class="btn-sair">Sair do Sistema</button>
+        </header>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Relatório Diário de Atividades</h1>
+                <p>Consolide todas as atividades de todos os postos (B1, B2...) em um único relatório da Equipe.</p>
+            </div>
+
+            <!-- FORMULÁRIO DE REGISTRO EM LOTE -->
+            <div class="card">
+                <h3>1. Dados da Equipe (Plantão)</h3>
+                <div class="linha-2" style="margin-bottom: 20px;">
+                    <div class="input-group">
+                        <label>Data (Automática):</label>
+                        <input type="text" id="dataAtividade" readonly style="background: #f4f4f4;">
+                    </div>
+                    <div class="input-group">
+                        <label>Nome da Equipe:</label>
+                        <select id="equipeAtiv">
+                                <option value="">Selecione...</option>
+                                <option value="Alfa">Alfa</option>
+                                <option value="Bravo">Bravo</option>
+                                <option value="Charlie">Charlie</option>
+                                <option value="Delta">Delta</option>
+                            </select>
+                    </div>
+                </div>
+                
+                <hr style="border: 0; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+                <h3>2. Adicionar Atividades por Posto</h3>
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #eaeaea;">
+                    <div class="linha-3">
+                        <div class="input-group">
+                            <label>Posto de Serviço:</label>
+                            <select id="postoTemp">
+                                <option value="">Selecione...</option>
+                                <option value="B1">B1</option>
+                                <option value="B2">B2</option>
+                                <option value="B3">B3</option>
+                                <option value="B4">B4</option>
+                                <option value="B5">B5</option>
+                                <option value="Ronda Geral">Ronda Geral</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Hora Início:</label>
+                            <input type="time" id="horaInicioTemp">
+                        </div>
+                        <div class="input-group">
+                            <label>Hora Fim:</label>
+                            <input type="time" id="horaFimTemp">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Descrição da Tarefa (O que foi feito?):</label>
+                        <input type="text" id="descricaoTemp" placeholder="Ex: Vistoria na loja X, sem alterações.">
+                    </div>
+                    <button type="button" id="btnAdicionarLista" style="background-color: #0a0a0a; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 5px;">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">add_circle</span> Inserir na Lista
+                    </button>
+                </div>
+
+                <!-- LISTA TEMPORÁRIA -->
+                <div id="containerListaTemporaria" class="escondido" style="margin-top: 20px;">
+                    <h4 style="color: #d32f2f; margin-bottom: 10px;">Atividades Inseridas no Relatório:</h4>
+                    <ul id="ulAtividadesTemp" style="list-style: none; padding: 0; margin: 0; border: 1px solid #ddd; border-radius: 6px; overflow: hidden;">
+                        <!-- Os itens entram aqui -->
+                    </ul>
+                    
+                    <button type="button" class="btn-salvar" id="btnSalvarRelatorio" style="width: 100%; margin-top: 20px;">
+                        💾 Salvar Relatório Consolidado da Equipe
+                    </button>
+                </div>
+            </div>
+
+            <!-- HISTÓRICO DE RELATÓRIOS SALVOS -->
+            <div class="card" style="margin-top: 30px;">
+                <h3>Histórico de Relatórios da Equipe</h3>
+                <div id="listaAtividades">
+                    <p style="text-align: center;">Carregando histórico...</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/global.js"></script>
+    <script src="js/atividades.js"></script>
+</body>
+</html>
