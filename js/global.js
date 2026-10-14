@@ -39,13 +39,16 @@ if(btnSair) {
     });
 }
 
-// Trava Rígida de Administração
+// Trava Rígida de Administração (Inclusão das páginas restritas)
 const perfilLogado = localStorage.getItem('usuarioPerfil');
 if (perfilLogado !== 'admin') {
     const menuItensAdmin = document.querySelectorAll('.admin-only');
     menuItensAdmin.forEach(item => item.style.display = 'none');
     
-    if (window.location.pathname.includes('admin.html')) {
+    const paginasRestritas = ['admin.html', 'folha-ponto.html'];
+    const paginaAtualRota = window.location.pathname.split('/').pop();
+
+    if (paginasRestritas.includes(paginaAtualRota)) {
         alertaSistema('error', 'Acesso Negado', 'Área restrita à Administração.');
         window.location.href = 'home.html';
     }
@@ -84,6 +87,9 @@ function construirMenu() {
         menuHtml += `
             <a href="equipes.html" class="menu-item ${paginaAtual === 'equipes.html' ? 'ativo' : ''}">
                 <span class="material-symbols-outlined">badge</span> <span class="menu-texto">Equipes e Efetivo</span>
+            </a>
+            <a href="folha-ponto.html" class="menu-item ${paginaAtual === 'folha-ponto.html' ? 'ativo' : ''}">
+                <span class="material-symbols-outlined">description</span> <span class="menu-texto">Folha de Ponto</span>
             </a>
             <a href="admin.html" class="menu-item ${paginaAtual === 'admin.html' ? 'ativo' : ''}">
                 <span class="material-symbols-outlined">settings</span> <span class="menu-texto">Administração</span>

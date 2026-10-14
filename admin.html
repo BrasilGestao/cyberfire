@@ -10,12 +10,6 @@
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
 
-    <!-- Meta tags para preview de compartilhamento -->
-    <meta property="og:title" content="Painel Administrativo - CyberFire">
-    <meta property="og:description" content="Gestão e controle de usuários e permissões da plataforma CyberFire.">
-    <meta property="og:image" content="https://seusite.com/img/og-preview.png">
-    <meta property="og:type" content="website">
-
     <!-- CSS e Fontes -->
     <link rel="stylesheet" href="css/painel.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
@@ -40,36 +34,90 @@
             <section class="aba-conteudo ativa">
                 <div class="card">
                     <h2>Painel do Administrador</h2>
-                    <p>Cadastre novos bombeiros com foto, defina os PINs e gerencie os acessos ao CyberFire.</p>
+                    <p>Cadastre novos colaboradores com foto, contrato, escala, horário e gerencie os acessos ao CyberFire.</p>
                     
-                    <h3 style="margin-top: 30px;">Novo Usuário</h3>
+                    <h3 style="margin-top: 30px;">Novo Usuário / Colaborador</h3>
                     <form id="formNovoUsuario">
                         <div class="linha-3">
-                            <div class="input-group"><label>Nome Completo:</label><input type="text" id="cadNome"></div>
-                            <div class="input-group"><label>CPF (Acesso):</label><input type="text" id="cadCpf" maxlength="14"></div>
-                            <div class="input-group"><label>Perfil:</label>
+                            <div class="input-group"><label>Nome Completo:</label><input type="text" id="cadNome" required></div>
+                            <div class="input-group"><label>CPF (Acesso):</label><input type="text" id="cadCpf" maxlength="14" required></div>
+                            <div class="input-group"><label>Perfil de Sistema:</label>
                                 <select id="cadPerfil">
-                                    <option value="bombeiro">Bombeiro</option>
+                                    <option value="bombeiro">Bombeiro / Colaborador</option>
                                     <option value="admin">Administrador</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="linha-4">
+
+                        <div class="linha-3">
                             <div class="input-group"><label>Matrícula:</label><input type="text" id="cadMatricula"></div>
-                            <div class="input-group"><label>Senha de Login:</label><input type="password" id="cadSenha"></div>
-                            <div class="input-group"><label>PIN (6 números):</label><input type="password" id="cadPin" maxlength="6"></div>
+                            <div class="input-group"><label>Senha de Login:</label><input type="password" id="cadSenha" required></div>
+                            <div class="input-group"><label>PIN (6 números):</label><input type="password" id="cadPin" maxlength="6" required></div>
+                        </div>
+
+                        <!-- CAMPOS DE CONTRATO E OPERAÇÃO (CADASTRO) -->
+                        <div class="linha-4">
                             <div class="input-group">
-    <label>Foto do Perfil:</label>
-    <div class="upload-container">
-        <!-- O input real fica escondido -->
-        <input type="file" id="cadFoto" accept="image/*" class="input-file-oculto">
-        <!-- Esse é o botão falso, lindão, que o usuário vai ver e clicar -->
-        <label for="cadFoto" class="btn-upload">
-            <span class="material-symbols-outlined">add_a_photo</span> 
-            <span id="nomeArquivoFoto">Escolher imagem...</span>
-        </label>
-    </div>
-</div>
+                                <label>Contrato / Localidade:</label>
+                                <select id="cadLocal">
+                                    <option value="SHOPPING VILA VELHA">Shopping Vila Velha</option>
+                                    <option value="SHOPPING BOULEVARD">Shopping Boulevard</option>
+                                    <option value="SHOPPING PRAIA DA COSTA">Shopping Praia da Costa</option>
+                                    <option value="SHOPPING MOXUARA">Shopping Moxuara</option>
+                                    <option value="SHOPPING MESTRE ÁLVARO">Shopping Mestre Álvaro</option>
+                                    <option value="SHOPPING MONTSERRAT">Shopping Montserrat</option>
+                                    <option value="SHOPPING ALDEIA">Shopping Aldeia</option>
+                                    <option value="BOM FUTURO LOGÍSTICA">Bom Futuro Logística</option>
+                                    <option value="PRYSMIAN">Prysmian</option>
+                                    <option value="MATRIZ">Matriz</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Escala:</label>
+                                <select id="cadEscala">
+                                    <option value="12X36">12x36</option>
+                                    <option value="ADM">ADM (Comercial)</option>
+                                    <option value="4X4">4x4</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Horário de Trabalho:</label>
+                                <select id="cadHorario">
+                                    <option value="07:00 às 19:00 / 19:00 às 07:00">07:00 às 19:00 / 19:00 às 07:00</option>
+                                    <option value="06:30 às 18:30 / 18:30 às 06:30">06:30 às 18:30 / 18:30 às 06:30</option>
+                                    <option value="06:00 às 18:00 / 18:00 às 06:00">06:00 às 18:00 / 18:00 às 06:00</option>
+                                    <option value="10:00 às 22:00">10:00 às 22:00</option>
+                                    <option value="11:00 às 23:00">11:00 às 23:00</option>
+                                    <option value="05:00 às 15:00">05:00 às 15:00</option>
+                                    <option value="08:00 às 20:00 / 20:00 às 08:00">08:00 às 20:00 / 20:00 às 08:00</option>
+                                    <option value="08:00 às 17:00">08:00 às 17:00</option>
+                                    <option value="07:30 às 17:18">07:30 às 17:18</option>
+                                    <option value="08:00 às 18:00 / 08:00 às 17:00">08:00 às 18:00 / 08:00 às 17:00</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Cargo / Função:</label>
+                                <select id="cadFuncao">
+                                    <option value="BOMBEIRO CIVIL">Bombeiro Civil</option>
+                                    <option value="BOMBEIRO LÍDER">Bombeiro Líder</option>
+                                    <option value="SUPERVISOR">Supervisor</option>
+                                    <option value="PORTEIRO">Porteiro</option>
+                                    <option value="ANALISTA ADMINISTRATIVO">Analista Administrativo</option>
+                                    <option value="TÉCNICO EM SEGURANÇA DO TRABALHO">Técnico em Segurança do Trabalho</option>
+                                    <option value="ANALISTA DE GESTÃO EM SAÚDE E SEGURANÇA">Analista de Gestão em Saúde e Segurança</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Foto do Perfil:</label>
+                            <div class="upload-container">
+                                <input type="file" id="cadFoto" accept="image/*" class="input-file-oculto">
+                                <label for="cadFoto" class="btn-upload">
+                                    <span class="material-symbols-outlined">add_a_photo</span> 
+                                    <span id="nomeArquivoFoto">Escolher imagem...</span>
+                                </label>
+                            </div>
                         </div>
                         <button type="button" class="btn-salvar">Cadastrar Usuário</button>
                     </form>
@@ -78,9 +126,9 @@
                     <table class="tabela-admin">
                         <thead>
                             <tr>
-                                <th>Nome</th>
-                                <th>CPF</th>
-                                <th>Matrícula</th>
+                                <th>Nome / Cargo</th>
+                                <th>Contrato / Local</th>
+                                <th>Escala / Horário</th>
                                 <th>Perfil</th>
                                 <th>Ação</th>
                             </tr>
@@ -96,33 +144,85 @@
 
     <!-- MODAL DE EDIÇÃO DE USUÁRIO -->
     <div id="modalEdicao" class="modal-overlay escondido">
-        <div class="modal-content">
+        <div class="modal-content" style="max-width: 750px;">
             <div class="modal-header">
-                <h3 style="margin: 0; color: #111;">Editar Bombeiro</h3>
+                <h3 style="margin: 0; color: #111;">Editar Colaborador</h3>
                 <button onclick="fecharModalEdicao()" class="btn-fechar-modal">✖</button>
             </div>
             <form id="formEditarUsuario">
                 <input type="hidden" id="editId">
-                <div class="linha-2">
-                    <div class="input-group"><label>Nome Completo:</label><input type="text" id="editNome"></div>
-                    <div class="input-group"><label>CPF:</label><input type="text" id="editCpf" maxlength="14"></div>
-                </div>
-                <div class="linha-2">
+                <div class="linha-3">
+                    <div class="input-group"><label>Nome Completo:</label><input type="text" id="editNome" required></div>
+                    <div class="input-group"><label>CPF:</label><input type="text" id="editCpf" maxlength="14" required></div>
                     <div class="input-group"><label>Perfil:</label>
                         <select id="editPerfil">
-                            <option value="bombeiro">Bombeiro</option>
+                            <option value="bombeiro">Bombeiro / Colaborador</option>
                             <option value="admin">Administrador</option>
                         </select>
                     </div>
-                    <div class="input-group"><label>Matrícula:</label><input type="text" id="editMatricula"></div>
                 </div>
-                <div class="linha-2">
-                    <div class="input-group"><label>Senha de Login:</label><input type="text" id="editSenha"></div>
-                    <div class="input-group"><label>PIN (6 números):</label><input type="text" id="editPin" maxlength="6"></div>
+                <div class="linha-3">
+                    <div class="input-group"><label>Matrícula:</label><input type="text" id="editMatricula"></div>
+                    <div class="input-group"><label>Senha de Login:</label><input type="text" id="editSenha" required></div>
+                    <div class="input-group"><label>PIN (6 números):</label><input type="text" id="editPin" maxlength="6" required></div>
                 </div>
                 
+                <div class="linha-4">
+                    <div class="input-group">
+                        <label>Contrato / Local:</label>
+                        <select id="editLocal">
+                            <option value="SHOPPING VILA VELHA">Shopping Vila Velha</option>
+                            <option value="SHOPPING BOULEVARD">Shopping Boulevard</option>
+                            <option value="SHOPPING PRAIA DA COSTA">Shopping Praia da Costa</option>
+                            <option value="SHOPPING MOXUARA">Shopping Moxuara</option>
+                            <option value="SHOPPING MESTRE ÁLVARO">Shopping Mestre Álvaro</option>
+                            <option value="SHOPPING MONTSERRAT">Shopping Montserrat</option>
+                            <option value="SHOPPING ALDEIA">Shopping Aldeia</option>
+                            <option value="BOM FUTURO LOGÍSTICA">Bom Futuro Logística</option>
+                            <option value="PRYSMIAN">Prysmian</option>
+                            <option value="MATRIZ">Matriz</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Escala:</label>
+                        <select id="editEscala">
+                            <option value="12X36">12x36</option>
+                            <option value="ADM">ADM</option>
+                            <option value="4X4">4x4</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Horário:</label>
+                        <select id="editHorario">
+                            <option value="07:00 às 19:00 / 19:00 às 07:00">07:00 às 19:00 / 19:00 às 07:00</option>
+                            <option value="06:30 às 18:30 / 18:30 às 06:30">06:30 às 18:30 / 18:30 às 06:30</option>
+                            <option value="06:00 às 18:00 / 18:00 às 06:00">06:00 às 18:00 / 18:00 às 06:00</option>
+                            <option value="10:00 às 22:00">10:00 às 22:00</option>
+                            <option value="11:00 às 23:00">11:00 às 23:00</option>
+                            <option value="05:00 às 15:00">05:00 às 15:00</option>
+                            <option value="08:00 às 20:00 / 20:00 às 08:00">08:00 às 20:00 / 20:00 às 08:00</option>
+                            <option value="08:00 às 17:00">08:00 às 17:00</option>
+                            <option value="07:30 às 17:18">07:30 às 17:18</option>
+                            <option value="08:00 às 18:00 / 08:00 às 17:00">08:00 às 18:00 / 08:00 às 17:00</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Cargo / Função:</label>
+                        <!-- CORRIGIDO AQUI: De 'cadFuncao' para 'editFuncao' -->
+                        <select id="editFuncao">
+                            <option value="BOMBEIRO CIVIL">Bombeiro Civil</option>
+                            <option value="BOMBEIRO LÍDER">Bombeiro Líder</option>
+                            <option value="SUPERVISOR">Supervisor</option>
+                            <option value="PORTEIRO">Porteiro</option>
+                            <option value="ANALISTA ADMINISTRATIVO">Analista Administrativo</option>
+                            <option value="TÉCNICO EM SEGURANÇA DO TRABALHO">Técnico em Segurança do Trabalho</option>
+                            <option value="ANALISTA DE GESTÃO EM SAÚDE E SEGURANÇA">Analista de Gestão em Saúde e Segurança</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="input-group">
-                    <label>Atualizar Foto (Deixe em branco para manter a atual):</label>
+                    <label>Atualizar Foto (Deixe em branco para manter):</label>
                     <div class="upload-container">
                         <input type="file" id="editFoto" accept="image/*" class="input-file-oculto">
                         <label for="editFoto" class="btn-upload">
@@ -140,7 +240,7 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="js/global.js"></script> <!-- Carrega a conexão primeiro -->
-    <script src="js/admin.js"></script> <!-- Carrega a lógica da página depois -->
+    <script src="js/global.js"></script>
+    <script src="js/admin.js"></script>
 </body>
 </html>

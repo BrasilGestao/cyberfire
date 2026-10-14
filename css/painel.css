@@ -1,6 +1,3 @@
-/* ==========================================
-   TEMA PREMIUM: SOFISTICADO, CLEAN E MODERNO
-   ========================================== */
 * {
     margin: 0;
     padding: 0;
@@ -16,7 +13,6 @@ body {
     overflow: hidden;
 }
 
-/* ================== MENU LATERAL (SIDEBAR) ================== */
 .sidebar {
     width: 210px;
     background-color: #0f0f11; 
@@ -33,7 +29,7 @@ body {
 .sidebar.recolhido .menu-texto { display: none; }
 .sidebar.recolhido .sidebar-logo { padding: 15px 5px; }
 .sidebar.recolhido .sidebar-logo img { 
-    max-width: 45px; /* Tamanho da logo quando o menu encolhe */
+    max-width: 45px;
     margin-bottom: 0;
 }
 
@@ -49,7 +45,7 @@ body {
 }
 
 .sidebar-logo img {
-    max-width: 160px; /* LOGO REDUZIDA (antes era 160px) para ficar mais elegante */
+    max-width: 160px;
     height: auto;
     transition: max-width 0.3s ease;
 }
@@ -70,14 +66,12 @@ body {
     border-left: 3px solid transparent;
 }
 
-/* ================== ÍCONES DO MENU ================== */
 .menu-item .material-symbols-outlined {
     font-size: 22px;
-    color: #888c94; /* Cor cinza sofisticada quando inativo */
+    color: #888c94;
     transition: color 0.2s ease;
 }
 
-/* O ícone fica branco puro quando passa o mouse ou quando a página está ativa */
 .menu-item:hover .material-symbols-outlined,
 .menu-item.ativo .material-symbols-outlined {
     color: #ffffff; 
@@ -94,7 +88,6 @@ body {
     border-left: 3px solid #d32f2f; 
 }
 
-/* ================== ÁREA DE CONTEÚDO ================== */
 .content-area {
     flex: 1;
     display: flex;
@@ -116,16 +109,27 @@ body {
 .topbar-left { display: flex; align-items: center; }
 
 .btn-toggle-menu {
-    background: none;
+    background-color: #d32f2f;
+    color: #ffffff;
     border: none;
-    font-size: 18px;
-    color: #555;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
-    margin-right: 25px;
-    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+    transition: all 0.3s ease;
+    margin-right: 20px;
 }
 
-.btn-toggle-menu:hover { color: #111; }
+.btn-toggle-menu:hover {
+    background-color: #b71c1c;
+    transform: scale(1.08);
+}
 
 .usuario-info { font-weight: 600; color: #111; font-size: 15px; }
 
@@ -147,7 +151,6 @@ body {
     border-color: #d32f2f;
 }
 
-/* ================== DASHBOARD E CARDS (SOMBRAS MELHORADAS) ================== */
 .main-content { padding: 35px; }
 
 .dashboard-header {
@@ -156,7 +159,7 @@ body {
     border: 1px solid #eaeaea;
     border-radius: 10px;
     margin-bottom: 25px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.06); /* Sombra mais densa e flutuante */
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
 }
 
 .dashboard-header h1 { color: #111; font-size: 28px; margin-bottom: 5px; font-weight: 700; }
@@ -174,11 +177,11 @@ body {
     padding: 25px;
     border-radius: 10px;
     border: 1px solid #eaeaea;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.06); /* Sombra mais densa e flutuante */
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    border-left: 5px solid #111; /* Detalhe preto nas caixinhas */
+    border-left: 5px solid #111;
 }
 
 .card-mini h4 { color: #888; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; font-weight: 600; }
@@ -188,7 +191,7 @@ body {
     background-color: #ffffff;
     padding: 35px;
     border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.06); /* Sombra mais densa e flutuante */
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
     margin-bottom: 25px;
     border: 1px solid #eaeaea;
 }
@@ -196,7 +199,6 @@ body {
 h2 { color: #111; margin-bottom: 25px; font-size: 20px; font-weight: 600; border-bottom: 1px solid #eee; padding-bottom: 15px; }
 h3 { color: #444; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; margin-top: 30px; font-weight: 700; }
 
-/* ================== FORMULÁRIOS ================== */
 .linha-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .linha-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
 .linha-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
@@ -225,13 +227,12 @@ h3 { color: #444; font-size: 13px; text-transform: uppercase; letter-spacing: 1p
 
 input[readonly] { background-color: #f0f0f0 !important; color: #777; border-color: #e0e0e0; cursor: not-allowed; }
 
-/* ================== BOTÕES ELEGANTES ================== */
 .btn-salvar {
     display: inline-block;
     width: auto; 
     min-width: 200px;
     padding: 14px 28px; 
-    background-color: #111; /* Preto */
+    background-color: #111;
     color: white;
     border: none; 
     border-radius: 6px; 
@@ -241,14 +242,13 @@ input[readonly] { background-color: #f0f0f0 !important; color: #777; border-colo
     margin-top: 25px; 
     transition: all 0.2s ease;
 }
-.btn-salvar:hover { background-color: #d32f2f; /* Fica vermelho ao passar o mouse */ }
+.btn-salvar:hover { background-color: #d32f2f; }
 
-/* BOTÃO DE PDF (AGORA É PRETO TAMBÉM) */
 .btn-pdf {
     display: inline-block;
     width: auto;
     padding: 12px 24px;
-    background-color: #111; /* Preto Padrão */
+    background-color: #111;
     color: white; 
     border: none; 
     border-radius: 6px; 
@@ -258,18 +258,15 @@ input[readonly] { background-color: #f0f0f0 !important; color: #777; border-colo
     margin-top: 15px; 
     transition: all 0.2s ease;
 }
-.btn-pdf:hover { background-color: #d32f2f; /* Fica vermelho ao passar o mouse */ }
+.btn-pdf:hover { background-color: #d32f2f; }
 
-.btn-sair { width: auto; }
-
-/* ================== HISTÓRICO E ADMINISTRAÇÃO ================== */
 .item-historico {
     border: 1px solid #eaeaea; 
     padding: 20px; 
     border-radius: 8px; 
     margin-bottom: 15px; 
-    background-color: #ffffff; /* Fundo branco pra destacar a sombra */
-    box-shadow: 0 4px 12px rgba(0,0,0,0.04); /* Sombra nos itens do histórico */
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
     transition: all 0.2s ease;
 }
 .item-historico:hover { border-color: #ccc; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
@@ -283,15 +280,12 @@ input[readonly] { background-color: #f0f0f0 !important; color: #777; border-colo
 .tabela-admin td { color: #333; font-size: 14px; }
 .tabela-admin tr:hover { background-color: #fafafa; }
 
-/* ================== CAIXAS ESPECIAIS ================== */
 .ass-box-passou { background: #fdfdfd !important; border: 1px solid #eee !important; border-left: 3px solid #ccc !important; }
 .ass-box-assumiu { background: #fdfdfd !important; border: 1px solid #eee !important; border-left: 3px solid #111 !important; }
 .filtros-box { background: #ffffff; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #eaeaea; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
 
-/* ================== CRACHÁS (EQUIPES) - FORMATO DEITADO ================== */
 .grid-crachas {
     display: grid;
-    /* Deixa as colunas mais largas para caber a carteirinha deitada */
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
     gap: 30px;
     margin-top: 30px;
@@ -312,17 +306,14 @@ input[readonly] { background-color: #f0f0f0 !important; color: #777; border-colo
     box-shadow: 0 8px 24px rgba(0,0,0,0.08);
 }
 
-/* ================== ESTILO DO BOTÃO DE UPLOAD ================== */
-.input-file-oculto {
-    display: none; /* Esconde o botão feio do navegador */
-}
+.input-file-oculto { display: none; }
 
 .btn-upload {
     display: flex;
     align-items: center;
     gap: 10px;
     background-color: #f8f9fa;
-    border: 1.5px dashed #d32f2f; /* Borda tracejada com a cor do CyberFire */
+    border: 1.5px dashed #d32f2f;
     color: #555;
     padding: 10px 15px;
     border-radius: 6px;
@@ -335,7 +326,7 @@ input[readonly] { background-color: #f0f0f0 !important; color: #777; border-colo
 }
 
 .btn-upload:hover {
-    background-color: #fce8e8; /* Fundo levemente vermelho ao passar o mouse */
+    background-color: #fce8e8;
     color: #d32f2f;
 }
 
@@ -344,7 +335,6 @@ input[readonly] { background-color: #f0f0f0 !important; color: #777; border-colo
     color: #d32f2f;
 }
 
-/* ================== MODAL DE EDIÇÃO ================== */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -352,16 +342,14 @@ input[readonly] { background-color: #f0f0f0 !important; color: #777; border-colo
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.7);
-    z-index: 2000; /* Fica acima de tudo */
+    z-index: 2000;
     display: flex;
     justify-content: center;
     align-items: center;
-    backdrop-filter: blur(3px); /* Deixa o fundo borrado, super premium */
+    backdrop-filter: blur(3px);
 }
 
-.modal-overlay.escondido {
-    display: none !important;
-}
+.modal-overlay.escondido { display: none !important; }
 
 .modal-content {
     background-color: #ffffff;
@@ -396,67 +384,27 @@ input[readonly] { background-color: #f0f0f0 !important; color: #777; border-colo
     transition: color 0.2s;
 }
 
-.btn-fechar-modal:hover {
-    color: #d32f2f;
-}
+.btn-fechar-modal:hover { color: #d32f2f; }
 
-/* ================== DESTAQUE DA SETA DO MENU ================== */
-.btn-toggle-menu {
-    background-color: #d32f2f; /* Fundo vermelho do CyberFire */
-    color: #ffffff; /* Seta branca */
-    border: none;
-    border-radius: 50%; /* Deixa perfeitamente redondo */
-    width: 34px;
-    height: 34px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3); /* Sombra com tom avermelhado */
-    transition: all 0.3s ease;
-    padding-left: 2px; /* Ajuste fino para a seta parecer centralizada */
-}
-
-.btn-toggle-menu:hover {
-    background-color: #b71c1c; /* Fica mais escuro ao passar o mouse */
-    transform: scale(1.1); /* Dá uma leve crescida (efeito pop) */
-}
-
-/* ================== RESPONSIVIDADE (MOBILE) ================== */
 @media (max-width: 768px) {
-    /* Transforma linhas de 2 e 3 colunas em 1 coluna */
-    .linha-2, .linha-3 {
+    .linha-2, .linha-3, .linha-4 {
         grid-template-columns: 1fr;
         gap: 15px;
     }
-
-    /* Ajusta o painel de comando para não espremer */
     .main-content > div[style*="grid-template-columns: 2fr 1fr"] {
         grid-template-columns: 1fr !important;
     }
-
-    /* Permite rolar tabelas horizontalmente sem quebrar a tela */
     .card table {
         display: block;
         overflow-x: auto;
         white-space: nowrap;
     }
-
-    /* Esconde o menu lateral por padrão no celular */
     .sidebar {
         position: fixed;
         z-index: 1000;
         left: -260px;
         transition: left 0.3s ease;
     }
-
-    .sidebar:not(.recolhido) {
-        left: 0;
-    }
-    
-    .content-area {
-        margin-left: 0 !important;
-    }
+    .sidebar:not(.recolhido) { left: 0; }
+    .content-area { margin-left: 0 !important; }
 }

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Folhas de Ponto em Lote - CyberFire</title>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+
+    <!-- CSS e Fontes -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="css/painel.css">
+    <link rel="stylesheet" href="css/folha-ponto.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <aside id="menuLateral" class="sidebar"></aside>
+
+        <main class="main-content">
+            
+            <header class="topbar">
+                <div class="user-info">
+                    <button class="btn-back" onclick="history.back()" title="Voltar">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                    <div>
+                        <p class="welcome-text">Bem-vindo ao sistema de gestão,</p>
+                        <h3 id="nomeUsuario">Carregando...</h3>
+                    </div>
+                </div>
+                <button id="btnSair" class="btn-logout">Sair do Sistema</button>
+            </header>
+
+            <div class="content-body">
+
+                <!-- PAINEL DE CONTROLE DE EMISSÃO COM SELEÇÃO MANUAL -->
+                <div class="card card-painel-controle">
+                    <div class="card-header">
+                        <h2>Emissão de Folhas de Ponto (Pré-visualização e Lote)</h2>
+                        <p id="statusCarregamento">Conectando ao Supabase...</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="grid-filtros">
+                            
+                            <!-- Mês e Ano -->
+                            <div>
+                                <label for="mesAnoSelect">Mês/Ano de Referência:</label>
+                                <input type="month" id="mesAnoSelect" class="form-control">
+                            </div>
+
+                            <!-- Seleção de Colaborador Individual ou Todos -->
+                            <div>
+                                <label for="filtroColaborador">Colaborador Específico:</label>
+                                <select id="filtroColaborador" class="form-control">
+                                    <option value="TODOS">Todos os Colaboradores (Lote)</option>
+                                </select>
+                            </div>
+
+                            <!-- Seleção de Contrato / Localidade -->
+                            <div>
+                                <label for="filtroContrato">Contrato / Localidade:</label>
+                                <select id="filtroContrato" class="form-control">
+                                    <option value="TODOS">Todos os Contratos</option>
+                                    <option value="SHOPPING VILA VELHA">Shopping Vila Velha</option>
+                                    <option value="SHOPPING BOULEVARD">Shopping Boulevard</option>
+                                    <option value="SHOPPING PRAIA DA COSTA">Shopping Praia da Costa</option>
+                                    <option value="SHOPPING MOXUARA">Shopping Moxuara</option>
+                                    <option value="SHOPPING MESTRE ÁLVARO">Shopping Mestre Álvaro</option>
+                                    <option value="SHOPPING MONTSERRAT">Shopping Montserrat</option>
+                                    <option value="SHOPPING ALDEIA">Shopping Aldeia</option>
+                                    <option value="BOM FUTURO LOGÍSTICA">Bom Futuro Logística</option>
+                                    <option value="PRYSMIAN">Prysmian</option>
+                                    <option value="MATRIZ">Matriz</option>
+                                </select>
+                            </div>
+
+                            <!-- Seleção de Escala -->
+                            <div>
+                                <label for="filtroEscala">Escala:</label>
+                                <select id="filtroEscala" class="form-control">
+                                    <option value="TODAS">Todas as Escalas</option>
+                                    <option value="12X36">12x36</option>
+                                    <option value="ADM">ADM</option>
+                                    <option value="4X4">4x4</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="acoes-painel" style="margin-top: 15px;">
+                            <button onclick="window.print()" class="btn-primario" style="padding: 12px 24px; font-size: 15px;">
+                                <span class="material-symbols-outlined">print</span> Imprimir / Gerar PDF de Todos
+                            </button>
+                            <button onclick="carregarDadosSupabase()" class="btn-secundario">
+                                <span class="material-symbols-outlined">refresh</span> Recarregar Banco
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTAINER DAS FOLHAS EM LOTE -->
+                <div class="folha-wrapper-batch" id="folhaContainerBatch"></div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/global.js"></script>
+    <script src="js/folha-ponto.js"></script>
+</body>
+</html>

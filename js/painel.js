@@ -1,4 +1,15 @@
 // ==========================================
+// 0. DATA AUTOMÁTICA DO PLANTÃO
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const campoDataAuto = document.getElementById('dataAutomatica');
+    if (campoDataAuto) {
+        campoDataAuto.value = new Date().toLocaleDateString('pt-BR');
+    }
+    carregarHistorico();
+});
+
+// ==========================================
 // SALVAR O PLANTÃO NA NUVEM
 // ==========================================
 const formPlantao = document.getElementById('formPlantao');
@@ -11,46 +22,70 @@ if (formPlantao) {
         const pinRecebeu = document.getElementById('recebeuPin').value;
 
         if (pinPassou.length !== 6 || pinRecebeu.length !== 6) {
-            alertaSistema('ERRO: Os PINs de assinatura devem ter exatamente 6 números.'); return; 
+            alertaSistema('warning', 'Atenção', 'Os PINs de assinatura devem ter exatamente 6 números.'); 
+            return; 
         }
 
         const btnSalvar = document.querySelector('.btn-salvar');
-        btnSalvar.textContent = "Verificando Assinaturas..."; btnSalvar.disabled = true;
+        btnSalvar.textContent = "Verificando Assinaturas..."; 
+        btnSalvar.disabled = true;
 
-        const { data: dadosPassou, error: erroPassou } = await clienteDB.from('usuarios').select('nome').eq('pin', pinPassou);
-        if (erroPassou || dadosPassou.length === 0) { alertaSistema("PIN de PASSAGEM inválido!"); btnSalvar.textContent = "Registrar e Assinar Plantão"; btnSalvar.disabled = false; return; }
+        try {
+            const { data: dadosPassou, error: erroPassou } = await clienteDB.from('usuarios').select('nome').eq('pin', pinPassou);
+            if (erroPassou || !dadosPassou || dadosPassou.length === 0) { 
+                alertaSistema('error', 'PIN Inválido', 'PIN de PASSAGEM incorreto!'); 
+                btnSalvar.textContent = "Registrar e Assinar Plantão"; 
+                btnSalvar.disabled = false; 
+                return; 
+            }
 
-        const { data: dadosRecebeu, error: erroRecebeu } = await clienteDB.from('usuarios').select('nome').eq('pin', pinRecebeu);
-        if (erroRecebeu || dadosRecebeu.length === 0) { alertaSistema("PIN de ASSUNÇÃO inválido!"); btnSalvar.textContent = "Registrar e Assinar Plantão"; btnSalvar.disabled = false; return; }
+            const { data: dadosRecebeu, error: erroRecebeu } = await clienteDB.from('usuarios').select('nome').eq('pin', pinRecebeu);
+            if (erroRecebeu || !dadosRecebeu || dadosRecebeu.length === 0) { 
+                alertaSistema('error', 'PIN Inválido', 'PIN de ASSUNÇÃO incorreto!'); 
+                btnSalvar.textContent = "Registrar e Assinar Plantão"; 
+                btnSalvar.disabled = false; 
+                return; 
+            }
 
-        const novoRegistro = {
-            data: document.getElementById('dataAutomatica').value,
-            turno: document.getElementById('turno').value,
-            time_equipe: document.getElementById('time').value,
-            efetivo: document.getElementById('efetivoTotal').value,
-            trocas_plantao: document.getElementById('trocasPlantao').value,
-            hora_extra: document.getElementById('horaExtra').value,
-            folga_programada: document.getElementById('folgaProgramada').value,
-            obs_efetivo: document.getElementById('obsEfetivo').value,
-            prev1: document.getElementById('prev1').value,
-            prev2: document.getElementById('prev2').value,
-            condutor1: document.getElementById('condutor1').value,
-            condutor2: document.getElementById('condutor2').value,
-            recados: document.getElementById('recados').value,
-            treino_data: document.getElementById('treinoData').value,
-            treino_local: document.getElementById('treinoLocal').value,
-            treino_hora: document.getElementById('treinoHora').value,
-            treino_materia: document.getElementById('treinoMateria').value,
-            passou_nome: dadosPassou[0].nome,
-            recebeu_nome: dadosRecebeu[0].nome,
-            data_hora_assinatura: new Date().toLocaleString('pt-BR'),
-            aviso_mauricio: document.getElementById('avisoMauricio').checked,
-            aviso_jeferson: document.getElementById('avisoJeferson').checked
-        };
+            const novoRegistro = {
+                data: document.getElementById('dataAutomatica').value,
+                turno: document.getElementById('turno').value,
+                time_equipe: document.getElementById('time').value,
+                efetivo: document.getElementById('efetivoTotal').value,
+                trocas_plantao: document.getElementById('trocasPlantao').value,
+                hora_extra: document.getElementById('horaExtra').value,
+                folga_programada: document.getElementById('folgaProgramada').value,
+                obs_efetivo: document.getElementById('obsEfetivo').value,
+                prev1: document.getElementById('prev1').value,
+                prev2: document.getElementById('prev2').value,
+                condutor1: document.getElementById('condutor1').value,
+                condutor2: document.getElementById('condutor2').value,
+                recados: document.getElementById('recados').value,
+                treino_data: document.getElementById('treinoData').value,
+                treino_local: document.getElementById('treinoLocal').value,
+                treino_hora: document.getElementById('treinoHora').value,
+                treino_materia: document.getElementById('treinoMateria').value,
+                passou_nome: dadosPassou[0].nome,
+                recebeu_nome: dadosRecebeu[0].nome,
+                data_hora_assinatura: new Date().toLocaleString('pt-BR'),
+                aviso_mauricio: document.getElementById('avisoMauricio').checked,
+                aviso_jeferson: document.getElementById('avisoJeferson').checked
+            };
 
-        const { error } = await clienteDB.from('plantoes').insert([novoRegistro]);
-        if (error) { alertaSistema("Erro ao salvar: " + error.message); btnSalvar.textContent = "Registrar e Assinar Plantão"; btnSalvar.disabled = false; } 
-        else { alertaSistema('Plantão oficializado no CyberFire!'); window.location.reload(); }
+            const { error } = await clienteDB.from('plantoes').insert([novoRegistro]);
+            if (error) { 
+                alertaSistema('error', 'Erro ao Salvar', error.message); 
+                btnSalvar.textContent = "Registrar e Assinar Plantão"; 
+                btnSalvar.disabled = false; 
+            } else { 
+                alertaSistema('success', 'Sucesso', 'Plantão oficializado no CyberFire!'); 
+                setTimeout(() => window.location.reload(), 1500);
+            }
+        } catch (err) {
+            alertaSistema('error', 'Erro Inesperado', err.message);
+            btnSalvar.textContent = "Registrar e Assinar Plantão"; 
+            btnSalvar.disabled = false;
+        }
     });
 }
 
@@ -59,27 +94,17 @@ if (formPlantao) {
 // ==========================================
 async function carregarHistorico() {
     const listaPlantoes = document.getElementById('listaPlantoes');
-    if (listaPlantoes) listaPlantoes.innerHTML = '<p>Buscando histórico na nuvem...</p>'; 
+    if (listaPlantoes) listaPlantoes.innerHTML = '<p style="text-align:center;">Buscando histórico na nuvem...</p>'; 
     
     const { data, error } = await clienteDB.from('plantoes').select('*').order('id', { ascending: false });
 
     if (error) {
-        if (listaPlantoes) listaPlantoes.innerHTML = '<p style="color:red;">Erro ao buscar dados.</p>';
+        if (listaPlantoes) listaPlantoes.innerHTML = '<p style="color:red; text-align:center;">Erro ao buscar dados.</p>';
         return;
     }
 
-    plantoesGlobais = data; 
+    plantoesGlobais = data || []; 
     if (listaPlantoes) desenharLista(plantoesGlobais);
-
-    // ATUALIZA O DASHBOARD (Se estiver na home.html)
-    const dashNome = document.getElementById('dashNome');
-    if (dashNome) dashNome.textContent = (localStorage.getItem('usuarioNome') || 'Bombeiro').split(' ')[0];
-    
-    const totalPlantoes = document.getElementById('totalPlantoes');
-    if (totalPlantoes) totalPlantoes.textContent = data.length;
-
-    const ultimoTurno = document.getElementById('ultimoTurno');
-    if (ultimoTurno) ultimoTurno.textContent = data.length > 0 ? data[0].turno : 'Nenhum';
 }
 
 function desenharLista(lista) {
@@ -87,7 +112,10 @@ function desenharLista(lista) {
     if (!listaPlantoes) return;
     listaPlantoes.innerHTML = ''; 
 
-    if (lista.length === 0) { listaPlantoes.innerHTML = '<p>Nenhum plantão encontrado.</p>'; return; }
+    if (lista.length === 0) { 
+        listaPlantoes.innerHTML = '<p style="text-align:center;">Nenhum plantão encontrado.</p>'; 
+        return; 
+    }
 
     lista.forEach(function(plantao) {
         const cardPlantao = document.createElement('div');
@@ -128,7 +156,7 @@ window.limparFiltros = function() {
 }
 
 // ==========================================
-// GERADOR DE PDF - RELATÓRIO DO PLANTÃO (ANTIGO)
+// GERADOR DE PDF - RELATÓRIO DO PLANTÃO
 // ==========================================
 window.gerarPDF = function(idPlantao) {
     const p = plantoesGlobais.find(item => item.id === idPlantao);
@@ -164,7 +192,7 @@ window.gerarPDF = function(idPlantao) {
         </head>
         <body>
             <div class="header-pdf">
-                <img src="img/logo preta.png" alt="CyberFire">
+                <img src="${urlLogo}" alt="CyberFire">
                 <div style="text-align: right;"><h2>Relatório Operacional</h2><p>Controle de Efetivo e Plantão</p></div>
             </div>
             <table><tr><td style="width:33%"><strong>DATA:</strong> ${p.data || ''}</td><td style="width:33%"><strong>TURNO:</strong> ${p.turno || ''}</td><td style="width:33%"><strong>TIME:</strong> ${p.time_equipe || ''}</td></tr></table>
@@ -197,9 +225,8 @@ window.gerarPDF = function(idPlantao) {
         </html>
     `;
     const janelaPDF = window.open('', '_blank');
-    janelaPDF.document.write(conteudoPDF);
-    janelaPDF.document.close();
+    if (janelaPDF) {
+        janelaPDF.document.write(conteudoPDF);
+        janelaPDF.document.close();
+    }
 }
-
-// Inicializa a página
-carregarHistorico();

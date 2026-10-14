@@ -25,7 +25,6 @@ function fileToBase64(file) {
     });
 }
 
-// Efeito visual dos botões de Upload de Foto
 function configurarBotaoUpload(inputId, textoId) {
     const input = document.getElementById(inputId);
     const texto = document.getElementById(textoId);
@@ -58,12 +57,18 @@ if (btnCadastrarUsuario) {
         const matricula = document.getElementById('cadMatricula').value;
         const senha = document.getElementById('cadSenha').value;
         const pin = document.getElementById('cadPin').value;
+        
+        const local_servico = document.getElementById('cadLocal').value;
+        const escala = document.getElementById('cadEscala').value;
+        const horario = document.getElementById('cadHorario').value;
+        const funcao = document.getElementById('cadFuncao').value;
+
         const arquivoFoto = document.getElementById('cadFoto').files[0];
 
         if (!nome || !cpfLimpo || !senha || !pin) { alertaSistema('warning', 'Atenção', 'Preencha Nome, CPF, Senha e PIN.'); return; }
         if (pin.length !== 6) { alertaSistema('warning', 'Atenção', 'O PIN deve ter 6 números.'); return; }
 
-        btnCadastrarUsuario.textContent = "Salvando..."; btnCadastrarUsuario.disabled = true;
+        btnCadastrarUsuario.textContent = "A guardar..."; btnCadastrarUsuario.disabled = true;
 
         let fotoBase64 = null;
         if (arquivoFoto) {
@@ -71,12 +76,25 @@ if (btnCadastrarUsuario) {
             catch (err) { alertaSistema('error', 'Erro na Imagem', 'Erro ao ler a imagem selecionada.'); btnCadastrarUsuario.textContent = "Cadastrar Usuário"; btnCadastrarUsuario.disabled = false; return; }
         }
 
-        const novoUsuario = { nome, cpf: cpfLimpo, perfil, matricula, senha, pin, foto: fotoBase64 };
+        const novoUsuario = { 
+            nome, 
+            cpf: cpfLimpo, 
+            perfil, 
+            matricula, 
+            senha, 
+            pin, 
+            local_servico, 
+            escala, 
+            horario, 
+            funcao, 
+            foto: fotoBase64 
+        };
+
         const { error } = await clienteDB.from('usuarios').insert([novoUsuario]); 
 
         if (error) alertaSistema('error', 'Falha no Cadastro', error.code === '23505' ? 'Este CPF já está cadastrado no sistema.' : 'Erro: ' + error.message);
         else { 
-            alertaSistema('success', 'Cadastro Realizado', 'Novo bombeiro cadastrado com sucesso!'); 
+            alertaSistema('success', 'Cadastro Realizado', 'Novo colaborador cadastrado com sucesso!'); 
             document.getElementById('formNovoUsuario').reset(); 
             document.getElementById('nomeArquivoFoto').textContent = "Escolher imagem...";
             carregarUsuarios(); 
@@ -92,20 +110,30 @@ async function carregarUsuarios() {
     const listaUsuarios = document.getElementById('listaUsuarios');
     if (!listaUsuarios) return;
 
-    listaUsuarios.innerHTML = '<tr><td colspan="5" style="text-align: center;">Buscando banco de dados...</td></tr>';
+    listaUsuarios.innerHTML = '<tr><td colspan="5" style="text-align: center;">A procurar na base de dados...</td></tr>';
     const { data, error } = await clienteDB.from('usuarios').select('*').order('nome', { ascending: true }); 
 
     if (error) { listaUsuarios.innerHTML = '<tr><td colspan="5">Erro ao carregar.</td></tr>'; return; }
 
     listaUsuarios.innerHTML = '';
     data.forEach(user => {
-        let cpfVisivel = user.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+        let cpfVisivel = user.cpf ? user.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4") : '';
+        const funcaoExibida = user.funcao || 'BOMBEIRO CIVIL';
         const tr = document.createElement('tr');
         
         tr.innerHTML = `
-            <td><strong>${user.nome}</strong></td>
-            <td>${cpfVisivel}</td>
-            <td>${user.matricula || 'N/A'}</td>
+            <td>
+                <strong>${user.nome}</strong><br>
+                <small style="color: #666;">${funcaoExibida} | Mat: ${user.matricula || 'N/A'}</small>
+            </td>
+            <td>
+                <strong>${user.local_servico || 'Não definido'}</strong><br>
+                <small style="color: #888;">CPF: ${cpfVisivel}</small>
+            </td>
+            <td>
+                <span style="background: #e5e7eb; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold;">${user.escala || '12X36'}</span><br>
+                <small style="color: #555;">${user.horario || ''}</small>
+            </td>
             <td><span style="background-color: ${user.perfil === 'admin' ? '#d32f2f' : '#0a0a0a'}; color: white; padding: 3px 8px; border-radius: 4px; font-size: 11px;">${user.perfil.toUpperCase()}</span></td>
             <td>
                 <div style="display: flex; gap: 8px;">
@@ -119,14 +147,14 @@ async function carregarUsuarios() {
 }
 
 window.excluirUsuario = async function(id) {
-    if(confirm("Tem certeza que deseja EXCLUIR este bombeiro permanentemente?")) {
+    if(confirm("Tem a certeza que deseja EXCLUIR este colaborador permanentemente?")) {
         const { error } = await clienteDB.from('usuarios').delete().eq('id', id);
-        if(!error) { alertaSistema('success', 'Excluído!', 'O usuário foi removido permanentemente.'); carregarUsuarios(); }
+        if(!error) { alertaSistema('success', 'Excluído!', 'O utilizador foi removido permanentemente.'); carregarUsuarios(); }
     }
 }
 
 // ==========================================
-// EDIÇÃO DE USUÁRIO (MODAL)
+// EDIÇÃO DE UTILIZADOR (MODAL) - COM DEBUG
 // ==========================================
 const modalEdicao = document.getElementById('modalEdicao');
 
@@ -137,25 +165,48 @@ window.fecharModalEdicao = function() {
 }
 
 window.abrirModalEdicao = async function(id) {
+    console.log("A abrir modal para o ID:", id);
     const { data: user, error } = await clienteDB.from('usuarios').select('*').eq('id', id).single();
     
-    if (error) { alertaSistema('error', 'Erro na Busca', 'Não foi possível carregar os dados deste usuário.'); return; }
+    if (error) { 
+        console.error("Erro ao buscar utilizador:", error);
+        alertaSistema('error', 'Erro na Busca', 'Não foi possível carregar os dados deste utilizador.'); 
+        return; 
+    }
 
     document.getElementById('editId').value = user.id;
     document.getElementById('editNome').value = user.nome;
-    document.getElementById('editCpf').value = user.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+    document.getElementById('editCpf').value = user.cpf ? user.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4") : '';
     document.getElementById('editPerfil').value = user.perfil;
     document.getElementById('editMatricula').value = user.matricula || '';
     document.getElementById('editSenha').value = user.senha;
     document.getElementById('editPin').value = user.pin;
+    
+    if (user.local_servico) document.getElementById('editLocal').value = user.local_servico;
+    if (user.escala) document.getElementById('editEscala').value = user.escala;
+    if (user.horario) document.getElementById('editHorario').value = user.horario;
+    
+    // Seleciona corretamente a função no select do modal
+    const funcaoAtual = user.funcao || 'BOMBEIRO CIVIL';
+    const selectEditFuncao = document.getElementById('editFuncao');
+    if (selectEditFuncao) {
+        selectEditFuncao.value = funcaoAtual;
+        console.log("Função carregada no select do modal:", funcaoAtual);
+    } else {
+        console.error("ERRO: Elemento 'editFuncao' não foi encontrado no HTML do modal!");
+    }
 
     modalEdicao.classList.remove('escondido');
 }
 
-// Salvar a edição no Banco de Dados
 const btnSalvarEdicao = document.getElementById('btnSalvarEdicao');
 if (btnSalvarEdicao) {
-    btnSalvarEdicao.addEventListener('click', async function() {
+    console.log("Sucesso: Botão 'btnSalvarEdicao' detetado no carregamento da página.");
+    
+    btnSalvarEdicao.addEventListener('click', async function(e) {
+        e.preventDefault(); // Evita qualquer comportamento padrão de formulário
+        console.log("CLIQUE DETETADO no botão Salvar Alterações!");
+
         const id = document.getElementById('editId').value;
         const nome = document.getElementById('editNome').value;
         const cpfLimpo = document.getElementById('editCpf').value.replace(/\D/g, ''); 
@@ -163,21 +214,52 @@ if (btnSalvarEdicao) {
         const matricula = document.getElementById('editMatricula').value;
         const senha = document.getElementById('editSenha').value;
         const pin = document.getElementById('editPin').value;
+
+        const local_servico = document.getElementById('editLocal').value;
+        const escala = document.getElementById('editEscala').value;
+        const horario = document.getElementById('editHorario').value;
+        
+        const selectFuncaoEl = document.getElementById('editFuncao');
+        const funcao = selectFuncaoEl ? selectFuncaoEl.value : 'BOMBEIRO CIVIL';
+        console.log("Valor capturado no select 'editFuncao' na hora de salvar:", funcao);
+
         const arquivoFoto = document.getElementById('editFoto').files[0];
 
-        if (!nome || !cpfLimpo || !senha || !pin) { alertaSistema('warning', 'Atenção', 'Preencha Nome, CPF, Senha e PIN.'); return; }
-        if (pin.length !== 6) { alertaSistema('warning', 'Atenção', 'O PIN deve ter 6 números.'); return; }
+        if (!nome || !cpfLimpo || !senha || !pin) { 
+            alertaSistema('warning', 'Atenção', 'Preencha Nome, CPF, Senha e PIN.'); 
+            return; 
+        }
+        if (pin.length !== 6) { 
+            alertaSistema('warning', 'Atenção', 'O PIN deve ter 6 números.'); 
+            return; 
+        }
 
-        btnSalvarEdicao.textContent = "Atualizando..."; btnSalvarEdicao.disabled = true;
+        btnSalvarEdicao.textContent = "A atualizar..."; 
+        btnSalvarEdicao.disabled = true;
 
-        let dadosAtualizados = { nome, cpf: cpfLimpo, perfil, matricula, senha, pin };
+        let dadosAtualizados = { 
+            nome, 
+            cpf: cpfLimpo, 
+            perfil, 
+            matricula, 
+            senha, 
+            pin, 
+            local_servico, 
+            escala, 
+            horario, 
+            funcao: funcao
+        };
+
+        console.log("Objeto pronto para enviar ao Supabase:", dadosAtualizados);
 
         if (arquivoFoto) {
             try { 
                 dadosAtualizados.foto = await fileToBase64(arquivoFoto); 
             } catch (err) { 
+                console.error("Erro ao ler imagem:", err);
                 alertaSistema('error', 'Erro na Imagem', 'Não foi possível ler a nova imagem.'); 
-                btnSalvarEdicao.textContent = "Salvar Alterações"; btnSalvarEdicao.disabled = false; 
+                btnSalvarEdicao.textContent = "Salvar Alterações"; 
+                btnSalvarEdicao.disabled = false; 
                 return; 
             }
         }
@@ -185,15 +267,20 @@ if (btnSalvarEdicao) {
         const { error } = await clienteDB.from('usuarios').update(dadosAtualizados).eq('id', id);
 
         if (error) {
+            console.error("Erro retornado pelo Supabase:", error);
             alertaSistema('error', 'Falha na Atualização', 'Erro ao atualizar: ' + error.message);
         } else {
-            alertaSistema('success', 'Atualizado!', 'Os dados do bombeiro foram atualizados com sucesso.');
+            console.log("Atualização realizada com sucesso no banco!");
+            alertaSistema('success', 'Atualizado!', 'Os dados do colaborador foram atualizados com sucesso.');
             fecharModalEdicao();
             carregarUsuarios(); 
         }
 
-        btnSalvarEdicao.textContent = "Salvar Alterações"; btnSalvarEdicao.disabled = false;
+        btnSalvarEdicao.textContent = "Salvar Alterações"; 
+        btnSalvarEdicao.disabled = false;
     });
+} else {
+    console.error("ERRO CRÍTICO: O botão com id 'btnSalvarEdicao' NÃO FOI ENCONTRADO no DOM ao carregar a página!");
 }
 
 carregarUsuarios();
